@@ -1,0 +1,78 @@
+<style>
+
+    .custom-alert {
+        max-width: 700px;
+        margin: 1rem auto;
+        border: none;
+        border-radius: 1rem;
+        padding: 1rem 1.2rem;
+        font-weight: 500;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .success-alert {
+        background-color: #e9f9ee;
+        color: #1e7e34;
+    }
+
+    .error-alert {
+        background-color: #fdeaea;
+        color: #c0392b;
+    }
+
+    .alert-message {
+        margin: 0;
+        font-size: 0.95rem;
+    }
+
+    .btn-close-custom {
+        background: none;
+        border: none;
+        font-size: 1.2rem;
+        font-weight: bold;
+        cursor: pointer;
+        color: inherit;
+    }
+
+</style>
+
+<% if(success && success.length) { %>
+
+    <div class="custom-alert success-alert">
+
+        <p class="alert-message">
+            <%= success %>
+        </p>
+
+        <button
+            class="btn-close-custom"
+            onclick="this.parentElement.style.display='none'"
+        >
+            ×
+        </button>
+
+    </div>
+
+<% } %>
+
+<% if(error && error.length) { %>
+
+    <div class="custom-alert error-alert">
+
+        <p class="alert-message">
+            <%= error %>
+        </p>
+
+        <button
+            class="btn-close-custom"
+            onclick="this.parentElement.style.display='none'"
+        >
+            ×
+        </button>
+
+    </div>
+
+<% } %>

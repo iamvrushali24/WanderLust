@@ -1,0 +1,314 @@
+<% layout("/layouts/boilerplate") %>
+
+<style>
+
+    body {
+        background-color: #f8f9fa;
+    }
+
+    #filters {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 1.5rem;
+        margin-top: 1rem;
+        margin-bottom: 2rem;
+        padding: 1rem 0;
+    }
+
+    .filter {
+        text-align: center;
+        opacity: 0.75;
+        transition: all 0.3s ease;
+        cursor: pointer;
+    }
+
+    .filter:hover {
+        opacity: 1;
+        transform: translateY(-3px);
+    }
+
+    .filter i {
+        font-size: 1.2rem;
+        margin-bottom: 0.3rem;
+        color: #555;
+    }
+
+    .filter p {
+        font-size: 0.85rem;
+        margin: 0;
+        font-weight: 500;
+    }
+
+    .tax-toggle {
+        border: 1px solid #dddddd;
+        border-radius: 1rem;
+        padding: 0.8rem 1rem;
+        background-color: white;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        margin-left: auto;
+    }
+
+    .listing-link {
+        text-decoration: none;
+        color: inherit;
+    }
+
+    .listing-card {
+        border: none !important;
+        margin-bottom: 2rem;
+        border-radius: 1.5rem !important;
+        overflow: hidden;
+        transition: all 0.3s ease;
+        background-color: white;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    }
+
+    .listing-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    }
+
+    .card-img-top {
+        width: 100%;
+        height: 18rem;
+        object-fit: cover;
+        transition: transform 0.4s ease;
+    }
+
+    .listing-card:hover .card-img-top {
+        transform: scale(1.05);
+    }
+
+    .card-body {
+        padding: 1rem !important;
+    }
+
+    .card-title {
+        font-size: 1.1rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+        color: #222;
+    }
+
+    .price-text {
+        font-size: 1rem;
+        font-weight: 600;
+        color: #444;
+    }
+
+    .tax-info {
+        display: none;
+        color: #28a745;
+        font-weight: 500;
+    }
+
+    @media (max-width: 768px) {
+
+        #filters {
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        .tax-toggle {
+            margin-left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+        }
+
+        .filter-link {
+        text-decoration: none;
+         color: inherit;
+}
+    }
+
+</style>
+
+<div id="filters">
+
+     <a href="/listings?category=Trending" class="filter-link">
+        <div class="filter">
+            <div><i class="fa-solid fa-fire"></i></div>
+            <p>Trending</p>
+        </div>
+    </a>
+
+    <a href="/listings?category=Rooms" class="filter-link">
+        <div class="filter">
+            <div><i class="fa-solid fa-bed"></i></div>
+            <p>Rooms</p>
+        </div>
+    </a>
+
+    <a href="/listings?category=Iconic Cities" class="filter-link">
+        <div class="filter">
+            <div><i class="fa-solid fa-mountain-city"></i></div>
+            <p>Cities</p>
+        </div>
+    </a>
+
+    <a href="/listings?category=Mountains" class="filter-link">
+        <div class="filter">
+            <div><i class="fa-solid fa-mountain"></i></div>
+            <p>Mountains</p>
+        </div>
+    </a>
+
+    <a href="/listings?category=Castles" class="filter-link">
+        <div class="filter">
+            <div><i class="fa-brands fa-fort-awesome"></i></div>
+            <p>Castles</p>
+        </div>
+    </a>
+
+    <a href="/listings?category=Arctic" class="filter-link">
+        <div class="filter">
+            <div><i class="fa-regular fa-snowflake"></i></div>
+            <p>Arctic</p>
+        </div>
+    </a>
+
+    <a href="/listings?category=Camping" class="filter-link">
+        <div class="filter">
+            <div><i class="fa-solid fa-tent"></i></div>
+            <p>Camping</p>
+        </div>
+    </a>
+
+    <a href="/listings?category=Farms" class="filter-link">
+        <div class="filter">
+            <div><i class="fa-solid fa-tractor"></i></div>
+            <p>Farms</p>
+        </div>
+    </a>
+
+    <a href="/listings?category=Domes" class="filter-link">
+        <div class="filter">
+            <div><i class="fa-solid fa-igloo"></i></div>
+            <p>Domes</p>
+        </div>
+    </a>
+
+    <a href="/listings?category=Boats" class="filter-link">
+        <div class="filter">
+            <div><i class="fa-solid fa-sailboat"></i></div>
+            <p>Boats</p>
+        </div>
+    </a>
+
+    <div class="tax-toggle">
+
+        <div class="form-check form-switch">
+
+            <input
+                class="form-check-input"
+                type="checkbox"
+                role="switch"
+                id="flexSwitchCheckDefault"
+            >
+
+            <label
+                class="form-check-label"
+                for="flexSwitchCheckDefault"
+            >
+                Display total after taxes
+            </label>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="container">
+
+    <div class="row">
+
+        <% if(allListings.length === 0) { %>
+
+    <div class="text-center mt-5">
+
+        <h3>
+            No Listings Found
+        </h3>
+
+        <p class="text-muted">
+            Try searching with another keyword.
+        </p>
+
+    </div>
+
+<% } %>
+
+        <% for(let listing of allListings) { %>
+
+            <div class="col-lg-4 col-md-6 col-sm-12">
+
+                <a href="/listings/<%= listing._id %>" class="listing-link">
+
+                    <div class="card listing-card">
+
+                        <img
+                            src="<%= listing.image.url %>"
+                            class="card-img-top"
+                            alt="listing_image"
+                        >
+
+                        <div class="card-body">
+
+                            <h5 class="card-title listing-title">
+                                <%= listing.title %>
+                            </h5>
+
+                            <p class="price-text">
+
+                                ₹
+                                <%= listing.price
+                                    ? listing.price.toLocaleString('en-In')
+                                    : 'Price unavailable'
+                                %>
+
+                                / night
+
+                                <span class="tax-info">
+                                    +18% GST
+                                </span>
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </a>
+
+            </div>
+
+        <% } %>
+
+    </div>
+
+</div>
+
+<script>
+
+    let taxSwitch = document.getElementById("flexSwitchCheckDefault");
+
+    taxSwitch.addEventListener("click", () => {
+
+        let taxInfo = document.getElementsByClassName("tax-info");
+
+        for (let info of taxInfo) {
+
+            if (info.style.display != "inline") {
+                info.style.display = "inline";
+            } else {
+                info.style.display = "none";
+            }
+
+        }
+
+    });
+
+</script>

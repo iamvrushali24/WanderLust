@@ -1,0 +1,175 @@
+<% layout("/layouts/boilerplate") %>
+
+<style>
+
+    body {
+        background-color: #f8f9fa;
+    }
+
+    .signup-container {
+        min-height: 80vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .signup-card {
+        width: 100%;
+        max-width: 500px;
+        background-color: white;
+        padding: 2.5rem;
+        border-radius: 1.5rem;
+        box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+    }
+
+    .signup-title {
+        text-align: center;
+        font-size: 2rem;
+        font-weight: 700;
+        margin-bottom: 2rem;
+        color: #222;
+    }
+
+    .form-label {
+        font-weight: 600;
+        color: #444;
+    }
+
+    .form-control {
+        border-radius: 0.8rem;
+        padding: 0.8rem 1rem;
+        border: 1px solid #ddd;
+    }
+
+    .form-control:focus {
+        border-color: #fe424d;
+        box-shadow: 0 0 0 0.15rem rgba(254,66,77,0.2);
+    }
+
+    .signup-btn {
+        width: 100%;
+        background-color: #fe424d !important;
+        border: none !important;
+        border-radius: 0.8rem !important;
+        padding: 0.8rem !important;
+        font-size: 1rem;
+        font-weight: 600 !important;
+        margin-top: 1rem;
+    }
+
+    .signup-btn:hover {
+        background-color: #e63946 !important;
+    }
+
+    .login-text {
+        text-align: center;
+        margin-top: 1.5rem;
+        color: #666;
+    }
+
+    .login-text a {
+        color: #fe424d;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+</style>
+
+<div class="container signup-container">
+
+    <div class="signup-card">
+
+        <h2 class="signup-title">
+            Create Your Account
+        </h2>
+
+        <form
+            action="/signup"
+            method="POST"
+            class="needs-validation"
+            novalidate
+        >
+
+            <div class="mb-3">
+
+                <label
+                    for="username"
+                    class="form-label"
+                >
+                    Username
+                </label>
+
+                <input
+                    name="username"
+                    id="username"
+                    type="text"
+                    class="form-control"
+                    placeholder="Enter username"
+                    required
+                />
+
+                <div class="valid-feedback">
+                    Looks good!
+                </div>
+
+            </div>
+
+            <div class="mb-3">
+
+                <label
+                    for="email"
+                    class="form-label"
+                >
+                    Email Address
+                </label>
+
+                <input
+                    name="email"
+                    id="email"
+                    type="email"
+                    class="form-control"
+                    placeholder="Enter email"
+                    required
+                />
+
+            </div>
+
+            <div class="mb-3">
+
+                <label
+                    for="password"
+                    class="form-label"
+                >
+                    Password
+                </label>
+
+                <input
+                    name="password"
+                    id="password"
+                    type="password"
+                    class="form-control"
+                    placeholder="Create password"
+                    required
+                />
+
+            </div>
+
+            <button class="btn btn-success signup-btn">
+                Sign Up
+            </button>
+
+        </form>
+
+        <p class="login-text">
+
+            Already have an account?
+
+            <a href="/login">
+                Log in
+            </a>
+
+        </p>
+
+    </div>
+
+</div>
